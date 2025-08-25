@@ -18,7 +18,7 @@ Sellers can create auctions, upload product details, and manage their listings, 
 ### 🛠️ Admin Features  
 - Dashboard for managing auctions and users.  
 - Ability to monitor live bidding activity.  
-- Manage reported auctions.  
+  
 
 ### ⚡ Technical Features  
 - Real-time bidding with **Socket.IO**.  
@@ -36,7 +36,7 @@ Sellers can create auctions, upload product details, and manage their listings, 
 - React.js  
 - Axios  
 - Socket.IO Client  
-- TailwindCSS / Custom CSS  
+-  CSS  
 
 **Backend**  
 - Node.js  

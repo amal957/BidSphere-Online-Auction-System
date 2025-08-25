@@ -1,0 +1,37 @@
+.user-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #1c1c1c;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.6);
+}
+
+.user-table th, .user-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #333;
+  color: #f5f5f5;
+}
+
+.user-table th {
+  background: #0f0f0f;
+  font-weight: 600;
+  color: #FFD700;
+}
+
+.user-table button {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  background: #f87171;
+  color: white;
+  transition: 0.2s;
+}
+
+.user-table button:hover {
+  background: #dc2626;
+}

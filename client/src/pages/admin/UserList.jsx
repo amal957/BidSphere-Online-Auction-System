@@ -21,19 +21,39 @@ export default function UserList() {
   };
 
   const deleteUser = async (id) => {
-    await axios.delete(`http://localhost:3000/user/delete/${id}`, {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-    });
-    fetchUsers();
+    try {
+      await axios.delete(`http://localhost:3000/user/delete/${id}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
+      fetchUsers();
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
+  const makeAdmin = async (id) => {
+    try {
+      await axios.put(
+        `http://localhost:3000/user/makeadmin/${id}`,
+        {},
+        {
+          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        }
+      );
+      fetchUsers();
+    } catch (err) {
+      console.error(err);
+    }
   };
 
   return (
     <div>
-      <h2 style={{color:"#FFD700"}}>User List</h2>
+      <h2 style={{ color: "#FFD700" }}>User List</h2>
       <table className="user-table">
         <thead>
           <tr>
             <th>Username / Email</th>
+            <th>Role</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -41,8 +61,47 @@ export default function UserList() {
           {users.map((user) => (
             <tr key={user._id}>
               <td>{user.username || user.email}</td>
+              <td>{user.role}</td>
               <td>
-                <button onClick={() => deleteUser(user._id)}>Delete</button>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    width: "300px",
+                  }}
+                >
+                  {user.role !== "admin" && (
+                    <button
+                      style={{
+                        backgroundColor: "#28a745",
+                        color: "#fff",
+                        border: "none",
+                        padding: "6px 12px",
+                        borderRadius: "4px",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => makeAdmin(user._id)}
+                    >
+                      Make Admin
+                    </button>
+                  )}
+                  <button
+                    style={{
+                      backgroundColor: "#dc3545",
+                      color: "#fff",
+                      border: "none",
+                      padding: "6px 12px",
+                      borderRadius: "4px",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => deleteUser(user._id)}
+                  >
+                    Delete
+                  </button>
+
+                  
+                </div>
               </td>
             </tr>
           ))}

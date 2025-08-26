@@ -1,11 +1,8 @@
-
-import React, { use, useContext, useState,useEffect } from 'react'
+import React, { useContext, useState, useEffect } from 'react'
 import AuthLayout from '../../components/auth/AuthLayout'
 import axios from 'axios'
-import { Navigate, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { AuthContext } from "../../context/AuthContext";
-
-
 
 export default function AuthPage() {
   const [isLogin, setIsLogin] = useState(true)
@@ -16,9 +13,8 @@ export default function AuthPage() {
   });
 
   const [message, setMessage] = useState("");
-  const { auth,login } =useContext(AuthContext)
-  const navigate=useNavigate()
- ;
+  const { auth, login } = useContext(AuthContext)
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (auth.isAuthenticated) {
@@ -30,13 +26,38 @@ export default function AuthPage() {
     }
   }, [auth, navigate]);
 
-
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
+  
+  const validatePassword = (password) => {
+    const minLength = /.{8,}/; // at least 8 chars
+    const upper = /[A-Z]/;     // at least 1 uppercase
+    const lower = /[a-z]/;     // at least 1 lowercase
+    const number = /[0-9]/;    // at least 1 number
+    const special = /[@$!%*?&]/; // at least 1 special char
+
+    if (!minLength.test(password)) return "Password must be at least 8 characters.";
+    if (!upper.test(password)) return "Password must include at least one uppercase letter.";
+    if (!lower.test(password)) return "Password must include at least one lowercase letter.";
+    if (!number.test(password)) return "Password must include at least one number.";
+    if (!special.test(password)) return "Password must include at least one special character (@$!%*?&).";
+    return null; // valid
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Run validation only on SignUp
+    if (!isLogin) {
+      const passwordError = validatePassword(formData.password);
+      if (passwordError) {
+        setMessage(passwordError);
+        return;
+      }
+    }
+
     try {
       if (isLogin) {
         // login
@@ -46,14 +67,12 @@ export default function AuthPage() {
         });
         login(res.data.token, res.data.role);
         setMessage("Login successful!");
-         if (res.data.role === "admin") {
+        if (res.data.role === "admin") {
           navigate("/admin/dashboard");
         } else {
           navigate("/user/dashboard");
         }
-      } 
-      
-      else {
+      } else {
         // register
         await axios.post("http://localhost:3000/auth/register", {
           username: formData.username,
@@ -67,13 +86,12 @@ export default function AuthPage() {
       setMessage(err.response?.data?.error || "Something went wrong");
     }
   };
-  
 
   return (
     <AuthLayout>
-     {isLogin ? (
+      {isLogin ? (
         <>
-          <h1 style={{color:"white"}}>Sign in to Your Account</h1>
+          <h1 style={{ color: "white" }}>Sign in to Your Account</h1>
           <form onSubmit={handleSubmit}>
             <input
               type="email"
@@ -106,7 +124,7 @@ export default function AuthPage() {
         </>
       ) : (
         <>
-          <h1 style={{color:"white"}}>Sign Up Your Account</h1>
+          <h1 style={{ color: "white" }}>Sign Up Your Account</h1>
           <form onSubmit={handleSubmit}>
             <input
               type="text"
